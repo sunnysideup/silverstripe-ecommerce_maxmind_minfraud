@@ -22,6 +22,7 @@
         }
     ],
     "require": {
+        "php": "^8.3",
         "silverstripe/recipe-cms": "^6.0",
         "sunnysideup/ecommerce": "^33.0",
         "sunnysideup/ecommerce_security": "dev-main",

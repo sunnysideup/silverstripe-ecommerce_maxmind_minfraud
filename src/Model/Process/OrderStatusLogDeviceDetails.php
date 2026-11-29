@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\EcommerceMaxmindMinfraud\Model\Process;
 
+use Sunnysideup\Ecommerce\Model\Order;
 use Override;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Environment;
@@ -87,7 +88,7 @@ class OrderStatusLogDeviceDetails extends OrderStatusLog
     public function canEdit($member = null, $context = [])
     {
         $order = $this->getOrderCached();
-        if ($order && $order->exists()) {
+        if ($order instanceof Order && $order->exists()) {
             $status = $order->MyStep();
             if ($status && 'RECORD_DEVICE_DETAILS' === $status->Code) {
                 return parent::canEdit($member);

@@ -244,7 +244,7 @@ class OrderStatusLogMinFraudStatusLog extends OrderStatusLog implements Ecommerc
                     $this->updateLogForScoreResponse($scoreResponse);
             }
         } catch (Exception $exception) {
-            $this->DetailedInfo = $exception->getMessage();
+            $this->DetailedInfo = htmlspecialchars($exception->getMessage());
         }
     }
 }

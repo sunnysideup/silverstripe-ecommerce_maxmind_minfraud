@@ -46,7 +46,7 @@ class OrderStatusLogMinFraudStatusLog extends OrderStatusLog implements Ecommerc
     public function canEdit($member = null, $context = [])
     {
         $order = $this->getOrderCached();
-        if ($order && $order->exists()) {
+        if ($order instanceof Order && $order->exists()) {
             $status = $order->MyStep();
             if ($status && 'FRAUD_CHECK' === $status->Code) {
                 return parent::canEdit($member);

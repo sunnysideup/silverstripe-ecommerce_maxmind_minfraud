@@ -115,7 +115,7 @@ class OrderStatusLogDeviceDetails extends OrderStatusLog
             if (class_exists(EcommerceCountry::class)) {
                 $ip = EcommerceCountry::get_ip();
             }
-            if ('' === $ip && Controller::has_curr()) {
+            if ('' === $ip && Controller::curr() !== null) {
                 $ip = (string) Controller::curr()->getRequest()->getIP();
             }
             $this->IPAddress = $ip;

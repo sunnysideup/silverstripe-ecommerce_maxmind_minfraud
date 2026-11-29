@@ -8,7 +8,6 @@ use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Extensible;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\ORM\DataObject;
 use Sunnysideup\EcommerceMaxmindMinfraud\Model\Process\OrderStatusLogDeviceDetails;
 
 class MinFraudAPIConnector
@@ -117,7 +116,7 @@ class MinFraudAPIConnector
 
         foreach ($order->Items() as $orderItem) {
             $itemID = $orderItem->BuyableID;
-            $product = DataObject::get_by_id($orderItem->BuyableClassName, $orderItem->BuyableID);
+            $product = $orderItem->BuyableClassName::get()->setUseCache(true)->byID($orderItem->BuyableID);
             if ($product && $product->exists()) {
                 $itemID = $product->InternalItemID;
             }
